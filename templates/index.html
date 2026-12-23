@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Manager</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 0 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #2563eb; color: white; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+    <h1>Student Record Manager</h1>
+    <a href="{{ url_for('save') }}">+ Add Student</a>
+
+    <table>
+        <tr><th>Name</th><th>Roll No</th><th>Course</th><th>Email</th><th>Actions</th></tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s['name'] }}</td>
+            <td>{{ s['roll_no'] }}</td>
+            <td>{{ s['course'] }}</td>
+            <td>{{ s['email'] }}</td>
+            <td>
+                <a href="{{ url_for('save', id=s['id']) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete', id=s['id']) }}"
+                      onsubmit="return confirm('Delete this student?')">
+                    <button>Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No students yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 40px auto; padding: 0 15px; }
+        input { width: 100%; padding: 8px; margin: 5px 0 15px; box-sizing: border-box; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Student Details</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <form method="post">
+        Name <input name="name" value="{{ student['name'] if student }}" required>
+        Roll No <input name="roll_no" value="{{ student['roll_no'] if student }}" required>
+        Course <input name="course" value="{{ student['course'] if student }}" required>
+        Email <input type="email" name="email" value="{{ student['email'] if student }}" required>
+        <button>Save</button>
+        <a href="{{ url_for('index') }}">Cancel</a>
+    </form>
+</body>
+</html>
