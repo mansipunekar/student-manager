@@ -1,8 +1,18 @@
 import sqlite3
+import os
 from flask import Flask, render_template, request, redirect, url_for, abort
 
 app = Flask(__name__)
 
+DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "students.db")
+
+
+@app.before_request
+def check_password():
+    password = os.environ.get("APP_PASSWORD")
+    auth = request.authorization
+    if password and (not auth or auth.password != password):
+        return "Login required", 401, {"WWW-Authenticate": "Basic"}
 
 def query(sql, values=()):
     """Run one SQL command and return any rows."""
