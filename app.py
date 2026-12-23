@@ -16,7 +16,7 @@ def check_password():
 
 def query(sql, values=()):
     """Run one SQL command and return any rows."""
-    conn = sqlite3.connect("students.db")
+    conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
     try:
         with conn:  # saves changes automatically
